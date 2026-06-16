@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PGOS — Personal Growth Operating System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOP NAVIGATION BAR
+  ═══════════════════════════════════════════ -->
+  <header id="top-nav" class="top-nav">
+    <div class="nav-left">
+      <div class="greeting-block">
+        <span id="greeting-text" class="greeting-text"></span>
+        <span id="greeting-date" class="greeting-date"></span>
+      </div>
+    </div>
+    <div class="nav-center">
+      <div class="omni-search" id="omni-search-trigger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="search-placeholder">Search everything…</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon-btn" id="notifications-btn" title="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge" id="notif-badge">3</span>
+      </button>
+      <button class="nav-icon-btn quick-add-btn" id="quick-add-btn" title="Quick Add (Q)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="nav-icon-btn" id="theme-toggle" title="Toggle theme">
+        <svg id="theme-icon-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       FIXED SIDEBAR
+  ═══════════════════════════════════════════ -->
+  <aside id="sidebar" class="sidebar">
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Workspace</div>
+      <a href="#" class="nav-item active" data-view="today">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Today OS</span>
+        <span class="nav-badge" id="today-task-count">0</span>
+      </a>
+      <a href="#" class="nav-item" data-view="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-view="goals">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span>Goals</span>
+      </a>
+      <a href="#" class="nav-item" data-view="projects">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Projects</span>
+      </a>
+      <a href="#" class="nav-item" data-view="tasks">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tasks</span>
+      </a>
+      <a href="#" class="nav-item" data-view="habits">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Habits</span>
+      </a>
+
+      <div class="nav-section-label" style="margin-top:16px">Insights</div>
+      <a href="#" class="nav-item" data-view="calendar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Calendar</span>
+      </a>
+      <a href="#" class="nav-item" data-view="knowledge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Knowledge Vault</span>
+      </a>
+      <a href="#" class="nav-item" data-view="analytics">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item" data-view="skills">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Skill Tree</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-dock">
+      <div class="dock-user">
+        <div class="avatar" id="sidebar-avatar">M</div>
+        <div class="dock-user-info">
+          <div class="dock-username" id="dock-username">Mrunal</div>
+          <div class="dock-meta">
+            <span class="focus-score-pill" id="dock-focus-score">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+              Focus <strong id="focus-score-val">85</strong>
+            </span>
+            <span class="streak-pill" id="dock-streak">
+              🔥 <strong id="streak-val">12</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN WORKSPACE
+  ═══════════════════════════════════════════ -->
+  <main id="main-workspace" class="main-workspace">
+
+    <!-- TODAY OS -->
+    <section id="view-today" class="view active" data-view="today">
+      <div class="view-header">
+        <h1 class="view-title">Today OS</h1>
+        <p class="view-subtitle" id="today-subtitle">Your execution environment.</p>
+      </div>
+
+      <div class="today-grid">
+        <!-- Daily Highlight -->
+        <div class="today-card highlight-card">
+          <div class="card-label">⚡ Daily Highlight</div>
+          <div id="daily-highlight-content" class="highlight-task-block">
+            <div class="highlight-task-title" id="highlight-title">Loading…</div>
+            <div class="highlight-task-meta" id="highlight-meta"></div>
+            <div class="highlight-progress-bar"><div class="highlight-progress-fill" id="highlight-fill"></div></div>
+          </div>
+          <button class="btn-primary btn-focus-start" id="start-focus-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Start Focus Session
+          </button>
+        </div>
+
+        <!-- Time Blocks -->
+        <div class="today-card time-blocks-card">
+          <div class="card-label">🕐 Time Blocks</div>
+          <div id="time-blocks-list" class="time-blocks-list"></div>
+          <button class="btn-ghost btn-sm" id="add-time-block-btn">+ Add Block</button>
+        </div>
+
+        <!-- Today Habits -->
+        <div class="today-card habits-today-card">
+          <div class="card-label">✅ Today's Habits</div>
+          <div id="today-habits-list" class="habits-checklist"></div>
+        </div>
+
+        <!-- Daily Timeline -->
+        <div class="today-card timeline-card">
+          <div class="card-label">📍 Day Timeline</div>
+          <div id="today-timeline" class="timeline-vertical"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view" data-view="dashboard">
+      <div class="view-header">
+        <h1 class="view-title">Dashboard</h1>
+        <div class="view-tabs">
+          <button class="tab-btn active" data-tab="executive">Executive</button>
+          <button class="tab-btn" data-tab="student">Student</button>
+          <button class="tab-btn" data-tab="analytics-tab">Analytics</button>
+        </div>
+      </div>
+
+      <!-- Executive Tab -->
+      <div class="tab-panel active" id="tab-executive">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="dashboard-lower">
+          <div class="chart-card">
+            <div class="card-label">Life Area Balance</div>
+            <canvas id="radar-chart" width="320" height="320"></canvas>
+          </div>
+          <div class="chart-card goals-overview-card">
+            <div class="card-label">Goal Velocity</div>
+            <div id="goal-velocity-list" class="goal-velocity-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Tab -->
+      <div class="tab-panel" id="tab-student">
+        <div class="student-stats-grid" id="student-stats-grid"></div>
+        <div class="pomodoro-section">
+          <div class="card-label">Pomodoro Stats</div>
+          <div id="pomodoro-stats" class="pomo-stat-row"></div>
+        </div>
+        <div class="subject-progress-section">
+          <div class="card-label">Subject Progress</div>
+          <div id="subject-progress-list" class="subject-list"></div>
+        </div>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div class="tab-panel" id="tab-analytics-tab">
+        <div class="analytics-row">
+          <div class="chart-card">
+            <div class="card-label">Time Audit</div>
+            <canvas id="pie-chart" width="260" height="260"></canvas>
+            <div id="pie-legend" class="pie-legend"></div>
+          </div>
+          <div class="chart-card">
+            <div class="card-label">Habit Heatmap</div>
+            <div id="habit-heatmap" class="heatmap-grid"></div>
+          </div>
+          <div class="chart-card">
+            <div class="card-label">Goal Forecast</div>
+            <canvas id="forecast-chart" width="360" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section id="view-goals" class="view" data-view="goals">
+      <div class="view-header">
+        <h1 class="view-title">Goals</h1>
+        <button class="btn-primary" id="add-goal-btn">+ New Goal</button>
+      </div>
+      <div id="goals-list" class="goals-list"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="view-projects" class="view" data-view="projects">
+      <div class="view-header">
+        <h1 class="view-title">Projects</h1>
+        <button class="btn-primary" id="add-project-btn">+ New Project</button>
+      </div>
+      <div id="projects-list" class="projects-list"></div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="view-tasks" class="view" data-view="tasks">
+      <div class="view-header">
+        <h1 class="view-title">Tasks</h1>
+        <div class="task-toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="todo">Todo</button>
+            <button class="filter-btn" data-filter="in_progress">In Progress</button>
+            <button class="filter-btn" data-filter="done">Done</button>
+          </div>
+          <button class="btn-primary" id="add-task-btn">+ New Task</button>
+        </div>
+      </div>
+      <div class="task-tree-container">
+        <div id="task-tree" class="task-tree"></div>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="view-habits" class="view" data-view="habits">
+      <div class="view-header">
+        <h1 class="view-title">Habits</h1>
+        <button class="btn-primary" id="add-habit-btn">+ New Habit</button>
+      </div>
+      <div id="habits-list" class="habits-management-list"></div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="view-calendar" class="view" data-view="calendar">
+      <div class="view-header">
+        <h1 class="view-title">Calendar</h1>
+      </div>
+      <div class="calendar-wrapper">
+        <div class="calendar-nav">
+          <button class="btn-ghost" id="cal-prev">‹</button>
+          <span class="calendar-month-label" id="cal-month-label"></span>
+          <button class="btn-ghost" id="cal-next">›</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+      <div class="life-calendar-section">
+        <div class="card-label">Life Calendar — 365 Day Heatmap</div>
+        <div id="life-heatmap" class="life-heatmap"></div>
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE VAULT -->
+    <section id="view-knowledge" class="view" data-view="knowledge">
+      <div class="view-header">
+        <h1 class="view-title">Knowledge Vault</h1>
+        <button class="btn-primary" id="add-note-btn">+ New Note</button>
+      </div>
+      <div class="knowledge-layout">
+        <div class="knowledge-sidebar">
+          <div class="card-label">Notes</div>
+          <div id="note-list" class="note-list"></div>
+        </div>
+        <div class="knowledge-editor">
+          <div id="note-editor-empty" class="note-editor-empty">Select a note or create a new one.</div>
+          <div id="note-editor" class="note-editor" style="display:none">
+            <input type="text" class="note-title-input" id="note-title-input" placeholder="Note title…" />
+            <div class="note-meta-row">
+              <select id="note-link-goal" class="note-link-select">
+                <option value="">Link to Goal…</option>
+              </select>
+              <select id="note-link-project" class="note-link-select">
+                <option value="">Link to Project…</option>
+              </select>
+            </div>
+            <textarea class="note-body-input" id="note-body-input" placeholder="Write in Markdown…"></textarea>
+            <div class="note-preview" id="note-preview"></div>
+          </div>
+        </div>
+        <div class="achievement-panel">
+          <div class="card-label">Achievement Timeline</div>
+          <div id="achievement-timeline" class="achievement-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="view-analytics" class="view" data-view="analytics">
+      <div class="view-header">
+        <h1 class="view-title">Analytics</h1>
+        <div class="analytics-period-tabs" id="analytics-period-tabs">
+          <button class="period-tab active" data-period="day">Today</button>
+          <button class="period-tab" data-period="week">This Week</button>
+          <button class="period-tab" data-period="month">This Month</button>
+        </div>
+      </div>
+
+      <!-- Productivity Summary Cards -->
+      <div class="prod-summary-row" id="prod-summary-row"></div>
+
+      <!-- Productivity Split Bar -->
+      <div class="prod-split-card">
+        <div class="card-label">⚡ Productive vs Unproductive Split</div>
+        <div class="prod-split-bar-wrap">
+          <div class="prod-split-bar" id="prod-split-bar">
+            <div class="prod-bar-productive" id="prod-bar-productive" style="width:0%"></div>
+            <div class="prod-bar-unproductive" id="prod-bar-unproductive" style="width:0%"></div>
+          </div>
+          <div class="prod-split-labels" id="prod-split-labels"></div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown + Productivity by Category -->
+      <div class="analytics-two-col">
+        <div class="chart-card">
+          <div class="card-label">🏷 Tasks by Category</div>
+          <div id="category-breakdown" class="category-breakdown-list"></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-label">📊 Productivity by Category</div>
+          <canvas id="prod-by-category-chart" width="340" height="260"></canvas>
+        </div>
+      </div>
+
+      <!-- Insights Panel -->
+      <div class="chart-card prod-insights-card">
+        <div class="card-label">💡 Insights &amp; Recommendations</div>
+        <div id="prod-insights-list" class="prod-insights-list"></div>
+      </div>
+
+      <!-- Existing analytics -->
+      <div class="analytics-full-grid">
+        <div class="chart-card full-width">
+          <div class="card-label">Habit Heatmap (Full Year)</div>
+          <div id="full-heatmap" class="heatmap-grid heatmap-lg"></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-label">Time Audit This Week</div>
+          <canvas id="pie-chart-2" width="260" height="260"></canvas>
+          <div id="pie-legend-2" class="pie-legend"></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-label">Goal Forecast Projection</div>
+          <canvas id="forecast-chart-2" width="380" height="240"></canvas>
+        </div>
+        <div class="chart-card full-width">
+          <div class="card-label">Focus Score Over Time</div>
+          <canvas id="focus-line-chart" width="800" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILL TREE -->
+    <section id="view-skills" class="view" data-view="skills">
+      <div class="view-header">
+        <h1 class="view-title">Skill Tree</h1>
+        <button class="btn-primary" id="add-skill-btn">+ New Skill</button>
+      </div>
+      <div id="skill-tree-canvas" class="skill-tree-canvas"></div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOCUS MODE OVERLAY
+  ═══════════════════════════════════════════ -->
+  <div id="focus-mode" class="focus-mode hidden">
+    <div class="focus-inner">
+      <div class="focus-label">FOCUS SESSION</div>
+      <div class="focus-task-title" id="focus-task-title">Task</div>
+      <div class="focus-timer" id="focus-timer">24:59</div>
+      <div class="focus-progress-track"><div class="focus-progress-bar-fill" id="focus-progress-bar"></div></div>
+      <div class="focus-pomo-count">🍅 Pomodoro <span id="pomo-count">1</span> of 4</div>
+      <div class="focus-actions">
+        <button class="btn-ghost" id="focus-pause-btn">Pause</button>
+        <button class="btn-primary" id="focus-end-btn">End Session</button>
+      </div>
+      <textarea class="focus-notes" id="focus-notes" placeholder="Quick notes…"></textarea>
+    </div>
+    <button class="focus-escape" id="focus-escape-btn">✕ Exit</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       OMNI SEARCH OVERLAY
+  ═══════════════════════════════════════════ -->
+  <div id="omni-overlay" class="omni-overlay hidden">
+    <div class="omni-modal">
+      <div class="omni-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="omni-input" id="omni-input" placeholder="Search tasks, goals, notes…" autocomplete="off" />
+        <kbd class="search-kbd">ESC</kbd>
+      </div>
+      <div id="omni-results" class="omni-results"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       QUICK ADD MODAL
+  ═══════════════════════════════════════════ -->
+  <div id="quick-add-overlay" class="modal-overlay hidden">
+    <div class="modal glass-modal" id="quick-add-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Quick Add</h3>
+        <button class="modal-close" id="quick-add-close">✕</button>
+      </div>
+      <div class="quick-add-tabs">
+        <button class="qa-tab active" data-qa-tab="task">Task</button>
+        <button class="qa-tab" data-qa-tab="goal">Goal</button>
+        <button class="qa-tab" data-qa-tab="habit">Habit</button>
+        <button class="qa-tab" data-qa-tab="note">Note</button>
+      </div>
+      <div class="modal-body" id="quick-add-body"></div>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL (for edit/add forms) -->
+  <div id="generic-modal-overlay" class="modal-overlay hidden">
+    <div class="modal glass-modal" id="generic-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="generic-modal-title">Edit</h3>
+        <button class="modal-close" id="generic-modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="generic-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="generic-modal-cancel">Cancel</button>
+        <button class="btn-primary" id="generic-modal-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END-OF-DAY RESCHEDULER -->
+  <div id="reschedule-overlay" class="modal-overlay hidden">
+    <div class="modal glass-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">🌙 End-of-Day Review</h3>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-muted);margin-bottom:16px">The following tasks were not completed today:</p>
+        <div id="reschedule-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="reschedule-confirm">Roll Over to Tomorrow</button>
+        <button class="btn-ghost" id="reschedule-dismiss">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
